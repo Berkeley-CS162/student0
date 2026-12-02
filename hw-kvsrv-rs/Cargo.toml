@@ -1,0 +1,31 @@
+[workspace]
+members = ["lib"]
+exclude = ["lib/test-infra"]
+resolver = "2"
+
+[package]
+name = "kvsrv"
+edition = "2024"
+
+[dependencies]
+kvsrv-lib = { path = "lib" }
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+async-trait = "0.1"
+prost = "0.14"
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tonic = "0.14"
+tracing = "0.1"
+tonic-prost = "0.14"
+
+[build-dependencies]
+protoc-bin-vendored = "3"
+tonic-prost-build = "0.14"
+
+[dev-dependencies]
+kvsrv-test-infra = { path = "lib/test-infra" }
+porcupine-rs = "0.3"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "registry"] }
+turmoil = "0.7"

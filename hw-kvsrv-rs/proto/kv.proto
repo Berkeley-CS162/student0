@@ -1,0 +1,21 @@
+// RPCs between KV clients and KV servers (Parts 1 and 4).
+syntax = "proto3";
+
+package kv;
+
+service KvService {
+  rpc Get(GetArgs) returns (GetReply);
+  rpc Put(PutArgs) returns (PutReply);
+}
+
+// TODO: add fields.
+message GetArgs {}
+
+// TODO: add fields.
+message GetReply {}
+
+// TODO: add fields.
+message PutArgs {}
+
+// TODO: add fields.
+message PutReply {}

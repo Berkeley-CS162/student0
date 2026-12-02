@@ -1,0 +1,12 @@
+target/
+*.dSYM
+
+# build outputs
+kv_server
+raft_server
+raft_test_server
+test_kvsrv
+test_raft
+test_kvraft
+*.o
+!/bin/test_infra-*.o

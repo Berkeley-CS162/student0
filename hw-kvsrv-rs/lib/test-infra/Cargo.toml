@@ -1,0 +1,11 @@
+[package]
+name = "kvsrv-test-infra"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "infra.rs"
+
+[build-dependencies]
+cc = "1"

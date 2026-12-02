@@ -1,0 +1,26 @@
+// RPCs between Raft peers (Part 3).
+//
+// The service and method names are fixed (the tests serve `RaftService`), but
+// you design the messages. You may also define messages here for the state
+// Raft persists. After editing, `cargo build` regenerates the Rust types in
+// `crate::proto::raft`.
+syntax = "proto3";
+
+package raft;
+
+service RaftService {
+  rpc RequestVote(RequestVoteArgs) returns (RequestVoteReply);
+  rpc AppendEntries(AppendEntriesArgs) returns (AppendEntriesReply);
+}
+
+// TODO: add fields.
+message RequestVoteArgs {}
+
+// TODO: add fields.
+message RequestVoteReply {}
+
+// TODO: add fields.
+message AppendEntriesArgs {}
+
+// TODO: add fields.
+message AppendEntriesReply {}
