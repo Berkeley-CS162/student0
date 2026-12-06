@@ -30,11 +30,26 @@ fn enqueue(ctl: Ctl) -> oneshot::Receiver<()> {
     rx
 }
 
-/// Start a new simulated host named `name`. `factory` is called to (re)start
-/// the host's software, initially and after every `bounce`.
 pub async fn add_host(name: &str, factory: HostFactory) {
     let applied = enqueue(Ctl::Host(name.to_string(), factory));
     applied.await.expect("simulation stopped");
+    wait_listening(name).await;
+}
+
+async fn wait_listening(name: &str) {
+    for _ in 0..10_000 {
+        if turmoil::net::TcpStream::connect((name, kvsrv_lib::rpc::PORT))
+            .await
+            .is_ok()
+        {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(1)).await;
+    }
+    panic!(
+        "host {name} never started listening on port {}",
+        kvsrv_lib::rpc::PORT
+    );
 }
 
 /// Kill everything running on host `name`.
